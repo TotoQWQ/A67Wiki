@@ -8,7 +8,9 @@
 - 仓库：<https://github.com/TotoQWQ/A67Wiki>
 - 投稿邮箱：<a67@totoqwq.eu.org>
 
-> 本站是同学自发的**非官方**班级档案，不代表浙鳌中学或任何班级、老师的官方立场。首批条目为开馆初稿，日期与细节标注“待考 / 待校准”的地方，欢迎亲历者修订。
+> 本站是同学自发的**非官方**班级档案，不代表浙鳌中学或任何班级、老师的官方立场。开馆初期展柜暂时空着，等待亲历者投稿；所有入藏条目都会注明来源与署名，记不清的细节标注“待考 / 待校准”，欢迎当事人修订。
+
+**当前状态**：站点框架、说明页、投稿流程与部署已就绪；开馆时用于演示的示例条目已按维护者要求移除（保留在 git 历史中），`content/events/`、`content/artifacts/`、`content/classes/` 目前为空，等待同学通过邮件或 Issue 提供的真实内容如实入馆。
 
 ---
 
@@ -59,7 +61,7 @@ npm run og       # 重新生成 public/og-cover.png 与图标（改了站名或�
 | `dateLabel` |  | 展示用日期，如 `2025.12` |
 | `term` | 是 | `高一上` `高一下` `高二上` `高二下` `高三上` `高三下` |
 | `venue` / `organizer` / `participants` |  | 地点 / 主办 / 参与人员，不确定写“待校准” |
-| `status` / `statusTone` |  | 默认 `开馆初稿` / `draft` |
+| `status` / `statusTone` |  | 默认 `待校对` / `draft` |
 | `featured` / `featuredOrder` |  | 是否上首页精选及顺序 |
 | `editorNote` |  | 正文上方的“编者说明” |
 | `updated` / `author` / `changeNote` |  | 最后修订日期、作者、最近更改说明 |
@@ -131,7 +133,7 @@ npm run og       # 重新生成 public/og-cover.png 与图标（改了站名或�
 - 图片需确认拍摄者与画面中人物同意公开；公开 Issue 里先只写图片说明，不要直接上传照片。
 - 邮件投稿的原始信件与附件只保存在维护者本地（`mail/` 下已 gitignore），不会提交进仓库。
 
-邮件从收件到入库的整理流程、目录约定与待确认清单见 [`mail/README.md`](mail/README.md)。
+邮件从收件到入库的整理流程、目录约定与待确认清单见 [`mail/README.md`](mail/README.md)（提取脚本：`npm run mail:extract`，即 `python mail/tools/extract_mail.py`）。
 
 ## 部署（GitHub Pages）
 

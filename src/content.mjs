@@ -133,7 +133,7 @@ function buildEntry(data, body, meta) {
     sources: normalizeSources(data.sources),
     related: asArray(data.related).map(String),
     infobox: asArray(data.infobox).filter((row) => row && row.label),
-    status: String(data.status || (meta.type === 'artifact' ? '馆藏手记' : meta.type === 'event' ? '开馆初稿' : '持续编写')),
+    status: String(data.status || (meta.type === 'artifact' ? '馆藏手记' : meta.type === 'event' ? '待校对' : '持续编写')),
     statusTone: String(data.statusTone || (meta.type === 'event' ? 'draft' : meta.type === 'artifact' ? 'archive' : 'open')),
     featured: Boolean(data.featured),
     featuredOrder: Number(data.featuredOrder || 0),

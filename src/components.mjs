@@ -576,12 +576,32 @@ export function editorBanner(entry) {
     return `<div class="editor-banner editor-banner-${tone}">${icon('issue', '', 17)}<p><strong>${entry.type === 'artifact' ? '馆藏说明' : '编者说明'}：</strong>${esc(entry.editorNote)}</p></div>`
   }
   if (entry.type === 'event') {
-    return `<div class="editor-banner editor-banner-draft">${icon('issue', '', 17)}<p><strong>开馆初稿：</strong>本文为编写组原创底稿，日期、地点与细节尚未经亲历者校准。发现不对的地方，欢迎直接点击「编辑」修订。</p></div>`
+    return `<div class="editor-banner editor-banner-draft">${icon('issue', '', 17)}<p><strong>待校对：</strong>本文根据同学投稿整理，日期、地点与细节尚未经第二位亲历者核对。发现不对的地方，欢迎直接点击「编辑」修订。</p></div>`
   }
   if (entry.type === 'artifact') {
-    return `<div class="editor-banner editor-banner-archive">${icon('issue', '', 17)}<p><strong>馆藏说明：</strong>本文为原创文物手记，对应的实物仍在征集中。若你持有相关照片、实物或更准确的细节，欢迎补充进来。</p></div>`
+    return `<div class="editor-banner editor-banner-archive">${icon('issue', '', 17)}<p><strong>馆藏说明：</strong>本文由同学投稿整理，对应的实物与照片仍在征集中。若你持有相关照片、实物或更准确的细节，欢迎补充进来。</p></div>`
   }
   return ''
+}
+
+export function emptyCase({ mark = 'A67 · 虚位以待', kicker = '', title, text = '', actions = [] }) {
+  const buttons = actions
+    .map((action) => {
+      const style = action.style || 'ghost'
+      const cls = style === 'primary' ? 'btn btn-primary' : style === 'text' ? 'text-link' : 'btn btn-ghost'
+      const arrow = style === 'primary' ? icon('arrowRight', '', 17) : style === 'text' ? icon('arrowRight', '', 15) : ''
+      return `<a class="${cls}" href="${esc(action.href)}">${esc(action.label)}${arrow ? ` ${arrow}` : ''}</a>`
+    })
+    .join('')
+  return `<div class="empty-case">
+    <span class="empty-case-mark" aria-hidden="true"><span class="empty-case-arch"></span><span class="empty-case-no">${esc(mark)}</span></span>
+    <div class="empty-case-copy">
+      ${kicker ? `<p class="kicker">${esc(kicker)}</p>` : ''}
+      <h3 class="empty-case-title">${esc(title)}</h3>
+      ${text ? `<p class="empty-case-text">${esc(text)}</p>` : ''}
+      ${buttons ? `<div class="empty-case-actions">${buttons}</div>` : ''}
+    </div>
+  </div>`
 }
 
 export function relatedBlock(entry, allEntries = []) {

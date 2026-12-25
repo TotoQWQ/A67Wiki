@@ -105,7 +105,7 @@ export const siteMilestones = [
     date: '2026-12-25',
     dateLabel: '2026.12.25',
     title: 'A6·A7 维基开馆',
-    summary: '毕业半年后，这座小博物馆上线。第一批条目是开馆初稿，等待 A6、A7 的同学带着真实记忆进来校准。',
+    summary: '毕业半年后，这座小博物馆开馆。展柜先空着——等 A6、A7 的同学带着真实的记忆与旧物，把第一件展品放进来。',
     tag: '站史',
     kind: 'milestone',
     href: '/preface/',
@@ -114,18 +114,32 @@ export const siteMilestones = [
 
 export const wanted = [
   {
-    id: 'spring-outing',
+    id: 'opening-military',
     type: 'event',
-    title: '春游、远足与研学',
-    term: '待考',
-    prompt: '走过哪条路，和谁并肩？带了什么零食，又带回了什么不该带回来的东西？',
+    title: '开学日与军训',
+    term: '高一上',
+    prompt: '报到那天的分班表、第一次走进教室、军训服和教官——哪一个画面你到现在还记得？',
   },
   {
-    id: 'subject-choice',
+    id: 'new-year-gala',
     type: 'event',
-    title: '选科、学考与高二的岔路口',
-    term: '高二上',
-    prompt: '选了哪三门？学考前一晚背了什么？走班或分班之后，教室里的座位怎么换了？',
+    title: '元旦汇演与班级节目',
+    term: '待考',
+    prompt: '谁上台了？节目单上有没有被临时划掉的名字？后台和观众席发生了什么？',
+  },
+  {
+    id: 'sports-meet',
+    type: 'event',
+    title: '校运会与看台',
+    term: '待考',
+    prompt: '入场式、接力棒、看台上的口号和晒了一整天的太阳。A6、A7 的看台在哪一侧？',
+  },
+  {
+    id: 'adult-ceremony',
+    type: 'event',
+    title: '成人礼与十八岁那天',
+    term: '高三上',
+    prompt: '谁穿了不太合身的正装？走过成人门时在想什么？有没有一封没敢当面拆开的信？',
   },
   {
     id: 'graduation-day',
@@ -142,13 +156,6 @@ export const wanted = [
     prompt: '你们班有什么只有本班人才懂的梗？班主任最常说的那句话是什么？有没有一首唱不齐但每次都唱的歌？',
   },
   {
-    id: 'clubs-and-festivals',
-    type: 'event',
-    title: '社团、选修课与校园节日',
-    term: '待考',
-    prompt: '社团招新、校园吉尼斯、读书节、英语周……哪一场活动让你觉得“高中不只有试卷”？',
-  },
-  {
     id: 'evening-study',
     type: 'event',
     title: '晚自习与课间十分钟',
@@ -162,35 +169,35 @@ export const wanted = [
     prompt: '班徽是谁画的？草图改过几版？上面的每一个元素，分别代表什么只有你们知道的暗号？',
   },
   {
+    id: 'paper-note',
+    type: 'artifact',
+    title: '传过四排的纸条',
+    prompt: '它被叠成三角形、方块还是千纸鹤？上面写了什么，最后被谁收走了？',
+  },
+  {
+    id: 'meal-card',
+    type: 'artifact',
+    title: '余额不足的饭卡',
+    prompt: '贴满贴纸的那张饭卡，余额最少的时候剩几块几？它陪你排过最长的队是哪一次？',
+  },
+  {
+    id: 'class-uniform',
+    type: 'artifact',
+    title: '签满名字的班服',
+    prompt: '洗不干净的墨迹、签在最显眼处的名字、一直没舍得扔的理由。',
+  },
+  {
     id: 'mistake-book',
     type: 'artifact',
     title: '错题本与试卷山',
     prompt: '封面写了什么狠话？哪种颜色的笔用得最快？哪道题抄了三遍还是错？',
   },
   {
-    id: 'empty-pen',
+    id: 'countdown-board',
     type: 'artifact',
-    title: '写空的笔芯',
-    prompt: '攒过一抽屉空笔芯吗？有没有人把用完的笔芯排成一行，像某种无声的勋章？',
-  },
-  {
-    id: 'desk-marks',
-    type: 'artifact',
-    title: '课桌上的刻痕与便利贴',
-    prompt: '桌角写了什么公式或名字？那张贴了整整一学期的便利贴，最后舍得撕下来了吗？',
-  },
-  {
-    id: 'graduation-book',
-    type: 'artifact',
-    title: '毕业纪念册与签名校服',
-    prompt: '谁把名字签在了最显眼的地方？写了什么当时看不懂、现在不敢看的祝语？',
-  },
-  {
-    id: 'program-note',
-    type: 'artifact',
-    title: '元旦汇演的节目单',
-    prompt: '节目单是谁排版打印的？上面有没有老师临时加的节目、被划掉的串场词和后台的咖啡渍？',
+    title: '后黑板上的倒计时牌',
+    prompt: '翻到“100”那天教室里发生了什么？最后一天是谁翻的最后一页？',
   },
 ]
 
-export const searchSuggestionChips = ['成人礼', '校运会', '首考', '空展柜', 'A6 班', 'A7 班', '班服']
+export const searchSuggestionChips = ['创刊词', '投稿', '邮件', '开馆', 'A6', 'A7', '隐私']

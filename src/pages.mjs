@@ -30,6 +30,7 @@ import {
   typeLabel,
   sourcesBlock,
   relatedBlock,
+  emptyCase,
 } from './components.mjs'
 import { escapeHtml as esc } from './utils.mjs'
 
@@ -210,8 +211,8 @@ export function homePage({ entries, pages }) {
 
   <section class="stats-band" aria-label="馆藏概览">
     <div class="wrap stats-grid">
-      <div class="stat"><span class="stat-num">${String(stats.events).padStart(2, '0')}</span><span class="stat-body"><strong>场重大活动</strong><small>从开学到高考，按时间归档</small></span></div>
-      <div class="stat"><span class="stat-num">${String(stats.artifacts).padStart(2, '0')}</span><span class="stat-body"><strong>篇文物手记</strong><small>已编号的旧物与记忆线索</small></span></div>
+      <div class="stat"><span class="stat-num">${String(stats.events).padStart(2, '0')}</span><span class="stat-body"><strong>场重大活动</strong><small>${stats.events ? '从开学到高考，按时间归档' : '空着，等第一篇入馆'}</small></span></div>
+      <div class="stat"><span class="stat-num">${String(stats.artifacts).padStart(2, '0')}</span><span class="stat-body"><strong>篇文物手记</strong><small>${stats.artifacts ? '已编号的旧物与记忆线索' : '展柜还空着，等第 001 号'}</small></span></div>
       <div class="stat"><span class="stat-num">${String(wanted.length).padStart(2, '0')}</span><span class="stat-body"><strong>条待撰条目</strong><small>等着亲历者认领与落笔</small></span></div>
       <div class="stat"><span class="stat-num">03<small>年</small></span><span class="stat-body"><strong>2023 — 2026</strong><small>两间教室，同一段青春</small></span></div>
     </div>
@@ -225,11 +226,22 @@ export function homePage({ entries, pages }) {
         title: '重大活动',
         desc: '三年里那些被写进日程表、后来被写进记忆里的大事。从 2023 年秋天开始，按时间顺序排列。',
         actionHref: url('/events/'),
-        actionLabel: `全部 ${events.length} 篇`,
+        actionLabel: events.length ? `全部 ${events.length} 篇` : '活动目录',
       })}
-      <div class="event-cards">
-        ${featuredEvents.map((entry) => eventCard(entry, events.indexOf(entry))).join('')}
-      </div>
+      ${
+        featuredEvents.length
+          ? `<div class="event-cards">${featuredEvents.map((entry) => eventCard(entry, events.indexOf(entry))).join('')}</div>`
+          : emptyCase({
+              mark: 'E-01',
+              kicker: '卷一 · 空展柜',
+              title: '活动条目还空着，等第一场记忆入馆。',
+              text: '从 2023 年秋天的开学日，到 2026 年 6 月的高考，三年里总有一件事值得被写下来。不用写得像作文，一个准确的时间、一个别人写不出来的细节，就很好。',
+              actions: [
+                { label: '写第一篇活动', href: url('/contribute/?type=event#draft'), style: 'primary' },
+                { label: '挑一个待撰题目', href: url('/events/'), style: 'text' },
+              ],
+            })
+      }
       <div class="section-footnote">
         <span>${icon('star', '', 15)} 还想看别的？</span>
         <a class="text-link" href="${url('/events/')}">按学年浏览全部活动 ${icon('arrowRight', '', 15)}</a>
@@ -245,10 +257,10 @@ export function homePage({ entries, pages }) {
         title: '文物手记',
         desc: '不是每一件重要的东西都摆在荣誉柜里。粉笔头、小纸条、饭卡、班服——这里为它们编号、建档、写手记。',
         actionHref: url('/artifacts/'),
-        actionLabel: `全部 ${artifacts.length} 篇`,
+        actionLabel: artifacts.length ? `全部 ${artifacts.length} 篇` : '文物目录',
         dark: true,
       })}
-      <div class="gallery-grid">
+      <div class="gallery-grid${featuredArtifacts.length ? '' : ' is-empty'}">
         ${featuredArtifacts.map((entry) => artifactCard(entry, { mode: 'gallery' })).join('')}
         <div class="gallery-cta">
           <span class="gallery-cta-no">A67-???</span>
@@ -272,18 +284,26 @@ export function homePage({ entries, pages }) {
           <p>从 2023 年 9 月走进校门，到 2026 年 6 月交卷离开。把散落的条目按时间排好，才看清我们走了多远。</p>
           <a class="btn btn-ghost" href="${url('/timeline/')}">查看完整编年史 ${icon('arrowRight', '', 17)}</a>
         </div>
-        <div class="timeline-rail">
-          ${railEvents
-            .map(
-              (entry, index) => `<a class="rail-item" href="${entry.href}">
+        <div class="timeline-rail${railEvents.length ? '' : ' is-empty'}">
+          ${
+            railEvents.length
+              ? railEvents
+                  .map(
+                    (entry, index) => `<a class="rail-item" href="${entry.href}">
                 <span class="rail-dot" aria-hidden="true"></span>
                 <span class="rail-no">${String(index + 1).padStart(2, '0')}</span>
                 <span class="rail-date">${esc(entry.dateLabel)}</span>
                 <span class="rail-title">${esc(entry.title.split('：')[0])}</span>
                 <span class="rail-more">${icon('arrowUpRight', '', 15)}</span>
               </a>`,
-            )
-            .join('')}
+                  )
+                  .join('')
+              : `<div class="rail-empty">
+                  <p class="rail-empty-kicker">时间线还是空的</p>
+                  <p class="rail-empty-title">等第一场活动写进来，<br>它就会落在这条线上。</p>
+                  <a class="text-link" href="${url('/contribute/?type=event')}#draft">写下第一件事 ${icon('arrowRight', '', 15)}</a>
+                </div>`
+          }
         </div>
       </div>
     </div>
@@ -299,7 +319,20 @@ export function homePage({ entries, pages }) {
         actionHref: url('/classes/'),
         actionLabel: '班级档案',
       })}
-      <div class="class-grid">${classes.map(classCard).join('')}</div>
+      ${
+        classes.length
+          ? `<div class="class-grid">${classes.map(classCard).join('')}</div>`
+          : emptyCase({
+              mark: 'CLASS',
+              kicker: '卷四 · 空档案袋',
+              title: 'A6 与 A7 的班级档案，等亲历者来写第一行。',
+              text: '班主任的一句口头禅、班歌里总被唱错的那一句、班徽上没人说得清含义的图案——这些只有本班人才知道的细节，就是班级档案最好的开头。',
+              actions: [
+                { label: '写一条班级记忆', href: url('/contribute/#draft'), style: 'primary' },
+                { label: '查看班级档案', href: url('/classes/'), style: 'text' },
+              ],
+            })
+      }
     </div>
   </section>
 
@@ -396,22 +429,24 @@ export function eventsPage({ entries }) {
         <dl class="page-hero-meta">
           <div><dt>条目</dt><dd>${allEvents.length} 篇</dd></div>
           <div><dt>跨度</dt><dd>2023.09 — 2026.06</dd></div>
-          <div><dt>状态</dt><dd>开馆初稿 · 持续修订</dd></div>
+          <div><dt>状态</dt><dd>真实投稿 · 持续修订</dd></div>
         </dl>
       </div>
     </div>
   </section>
   <section class="section page-content" data-filter-root>
     <div class="wrap">
-      ${filterBar(
-        [
-          { label: '全部', value: 'all' },
-          { label: '高一', value: '高一' },
-          { label: '高二', value: '高二' },
-          { label: '高三', value: '高三' },
-        ],
-        { total: allEvents.length, unit: '条' },
-      )}
+      ${
+        allEvents.length
+          ? `${filterBar(
+              [
+                { label: '全部', value: 'all' },
+                { label: '高一', value: '高一' },
+                { label: '高二', value: '高二' },
+                { label: '高三', value: '高三' },
+              ],
+              { total: allEvents.length, unit: '条' },
+            )}
       <div class="event-ledger">
         ${allEvents
           .map(
@@ -420,7 +455,18 @@ export function eventsPage({ entries }) {
           )
           .join('')}
       </div>
-      <p class="filter-empty" data-filter-empty hidden>这个学年还没有条目。要不要来补第一篇？</p>
+      <p class="filter-empty" data-filter-empty hidden>这个学年还没有条目。要不要来补第一篇？</p>`
+          : emptyCase({
+              mark: 'E-01',
+              kicker: '卷一 · 零篇入藏',
+              title: '活动档案还是空的，第一场活动等你来写。',
+              text: '开学、军训、元旦汇演、校运会、成人礼、首考、百日、高考——挑一件你最有话说的。下面这些待撰题目也可以直接认领，草稿生成器会自动帮你选好类型、填好标题。',
+              actions: [
+                { label: '写第一篇活动', href: url('/contribute/?type=event#draft'), style: 'primary' },
+                { label: '挑一个待撰题目', href: '#wanted-events', style: 'text' },
+              ],
+            })
+      }
     </div>
   </section>
   <section class="section section-tight page-content">
@@ -461,7 +507,7 @@ export function artifactsPage({ entries }) {
         <dl class="page-hero-meta">
           <div><dt>已建档</dt><dd>${allArtifacts.length} 篇</dd></div>
           <div><dt>待认领</dt><dd>${wantedArtifacts.length} 件</dd></div>
-          <div><dt>馆藏编号</dt><dd>A67-000 起</dd></div>
+          <div><dt>馆藏编号</dt><dd>A67-001 起</dd></div>
         </dl>
       </div>
     </div>
@@ -476,6 +522,19 @@ export function artifactsPage({ entries }) {
         ],
         { total, unit: '项' },
       )}
+      ${
+        allArtifacts.length
+          ? ''
+          : emptyCase({
+              mark: 'A67-001',
+              kicker: '卷二 · 空展台',
+              title: '馆藏手记还空着，第 001 号等你来写。',
+              text: '下面 6 件是正在征集线索的旧物——可以挑一件认领，也可以完全另起一题，写写你抽屉里那件舍不得扔的东西。',
+              actions: [
+                { label: '写下第 001 号', href: url('/contribute/?type=artifact#draft'), style: 'primary' },
+              ],
+            })
+      }
       <div class="catalog-grid">
         ${allArtifacts
           .map(
@@ -490,7 +549,7 @@ export function artifactsPage({ entries }) {
           )
           .join('')}
       </div>
-      <p class="filter-empty" data-filter-empty hidden>这个分类下暂时没有内容。</p>
+      <p class="filter-empty" data-filter-empty hidden>馆藏手记还空着。<a class="text-link" href="${url('/contribute/?type=artifact')}#draft">写下第 001 号 ${icon('arrowRight', '', 15)}</a></p>
       <div class="artifact-guide">
         <div class="artifact-guide-head">
           <p class="kicker">入藏指南</p>
@@ -546,7 +605,20 @@ export function classesPage({ entries }) {
   </section>
   <section class="section page-content">
     <div class="wrap">
-      <div class="class-grid class-grid-index">${classes.map(classCard).join('')}</div>
+      ${
+        classes.length
+          ? `<div class="class-grid class-grid-index">${classes.map(classCard).join('')}</div>`
+          : emptyCase({
+              mark: 'CLASS',
+              kicker: '卷四 · 空档案袋',
+              title: 'A6 与 A7 的班级档案，还没落笔。',
+              text: '班级档案按班分别建立：班主任、班歌、班训、班徽，以及只有本班人才懂的梗。等亲历者带着真实信息来填第一行——记不清的就写“待考”，不用猜。',
+              actions: [
+                { label: '写一条班级记忆', href: url('/contribute/#draft'), style: 'primary' },
+                { label: '查看编辑规范', href: url('/about/'), style: 'text' },
+              ],
+            })
+      }
       <div class="class-callout">
         <div class="class-callout-copy">
           <p class="kicker">班级档案待补清单</p>
@@ -698,7 +770,7 @@ export function changesPage({ entries, pages }) {
       <div class="page-hero-copy">
         <p class="kicker">维基日志 · RECENT CHANGES</p>
         <h1 class="page-title">最近更改</h1>
-        <p class="page-desc">这里记录每一条新增与修订。开馆时的第一批条目均为 2026 年 12 月 25 日创建的原创初稿；此后每一次补写，都会在这里留下日期与署名。</p>
+        <p class="page-desc">这里记录每一条新增与修订。开馆当天先上线了创刊词、关于本站与参与编写三页；此后每一条同学投稿入馆、每一次补写修订，都会在这里留下日期与署名。</p>
       </div>
       <div class="page-hero-side">
         <span class="page-hero-no" aria-hidden="true">日</span>
@@ -782,19 +854,31 @@ export function indexPage({ entries, pages }) {
         <div class="index-card">
           <div class="index-card-head"><span class="index-no">01</span><div><h2>重大活动</h2><p>${events.length} 篇 · 按时间顺序</p></div><a class="text-link" href="${url('/events/')}">栏目页 ${icon('arrowRight', '', 15)}</a></div>
           <ol class="index-list">
-            ${events.map((entry, index) => `<li><a href="${entry.href}"><span class="index-meta">E-${String(index + 1).padStart(2, '0')} · ${esc(entry.dateLabel)}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')}
+            ${
+              events.length
+                ? events.map((entry, index) => `<li><a href="${entry.href}"><span class="index-meta">E-${String(index + 1).padStart(2, '0')} · ${esc(entry.dateLabel)}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')
+                : `<li class="index-empty">还没有活动条目。<a href="${url('/contribute/?type=event#draft')}">写第一篇 ${icon('arrowRight', '', 14)}</a></li>`
+            }
           </ol>
         </div>
         <div class="index-card">
           <div class="index-card-head"><span class="index-no">02</span><div><h2>文物手记</h2><p>${artifacts.length} 篇 · 按馆藏编号</p></div><a class="text-link" href="${url('/artifacts/')}">栏目页 ${icon('arrowRight', '', 15)}</a></div>
           <ol class="index-list">
-            ${artifacts.map((entry) => `<li><a href="${entry.href}"><span class="index-meta">${esc(entry.catalog || 'A67')}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')}
+            ${
+              artifacts.length
+                ? artifacts.map((entry) => `<li><a href="${entry.href}"><span class="index-meta">${esc(entry.catalog || 'A67')}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')
+                : `<li class="index-empty">还没有馆藏手记。<a href="${url('/contribute/?type=artifact#draft')}">写下第 001 号 ${icon('arrowRight', '', 14)}</a></li>`
+            }
           </ol>
         </div>
         <div class="index-card">
           <div class="index-card-head"><span class="index-no">03</span><div><h2>班级档案</h2><p>${classes.length} 篇 · A6 与 A7</p></div><a class="text-link" href="${url('/classes/')}">栏目页 ${icon('arrowRight', '', 15)}</a></div>
           <ol class="index-list">
-            ${classes.map((entry) => `<li><a href="${entry.href}"><span class="index-meta">${esc(entry.className || '班级')} · ${esc(entry.cohort || '2026 届')}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')}
+            ${
+              classes.length
+                ? classes.map((entry) => `<li><a href="${entry.href}"><span class="index-meta">${esc(entry.className || '班级')} · ${esc(entry.cohort || '2026 届')}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')
+                : `<li class="index-empty">班级档案待建立。<a href="${url('/contribute/#draft')}">写一条班级记忆 ${icon('arrowRight', '', 14)}</a></li>`
+            }
           </ol>
           <div class="index-divider"></div>
           <div class="index-card-head index-card-head-sub"><div><h3>说明与动态</h3><p>本站页面</p></div></div>
@@ -888,7 +972,7 @@ const PAGE_FOOT_CTAS = {
   preface: {
     kicker: '读完了创刊词',
     title: '下一步，去挑一件属于你的旧物。',
-    text: '浏览已经建档的文物手记，或者带着你抽屉里的那一件，来写第 007 号。',
+    text: '浏览已经建档的文物手记，或者带着你抽屉里的那一件，来写第 001 号。',
     primary: { label: '浏览文物手记', href: '/artifacts/' },
     secondary: { label: '参与编写', href: '/contribute/' },
   },

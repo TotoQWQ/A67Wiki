@@ -741,3 +741,35 @@
 .not-found-links a:hover {
   border-bottom-color: currentColor;
 }
+
+.index-list li.index-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 14px 2px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.index-list li.index-empty a {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: var(--seal-deep);
+  font-weight: 600;
+}
+
+.index-list li.index-empty a:hover {
+  padding-left: 0;
+  background: transparent;
+  color: var(--seal);
+}
+
+.empty-case + .catalog-grid,
+.empty-case + .class-callout {
+  margin-top: 22px;
+}
