@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 邮件投稿（推荐，内容不公开）
+    url: https://a67.totoqwq.eu.org/contribute/
+    about: 不想公开内容，或想附照片？请阅读参与编写页，发邮件到 a67@totoqwq.eu.org。
+  - name: 参与编写指南
+    url: https://a67.totoqwq.eu.org/contribute/
+    about: 查看投稿格式、在线草稿生成器与隐私红线。

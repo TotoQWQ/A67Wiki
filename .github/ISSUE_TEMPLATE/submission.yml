@@ -1,0 +1,66 @@
+name: 投稿 / 纠错
+description: 提交一条活动、文物手记，或指出已有条目的错误。不需要 GitHub 账号也可以直接发邮件到 a67@totoqwq.eu.org。
+title: "[投稿] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你为 **A6·A7 维基** 添一块砖。请在提交前确认：
+
+        - 内容里不包含未经本人同意的真实姓名、联系方式、住址、成绩单等个人信息；
+        - 照片由你本人拍摄，或已获得拍摄者与画面中人物的公开同意；**请勿把照片直接拖进公开 Issue**，先只写说明，维护者会另行联系收图；
+        - 记不清的日期、地点就写“待考”，不用硬编。
+
+        （提交后 Issue 是公开的。如果内容比较私人，请改发邮件至 **a67@totoqwq.eu.org**。）
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 投稿类型
+      options:
+        - 文物手记（一件旧物、纸条、饭卡、班服……）
+        - 重大活动（一场活动、一次集体记忆）
+        - 纠错 / 修订（指出已有条目的错误或补充细节）
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 标题
+      placeholder: 例如：一张贴满贴纸的饭卡 / 关于成人礼条目的日期修订
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 署名
+      placeholder: 真名 / 化名 / 匿名，以及是否同意公开
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: 正文
+      description: 支持 Markdown。写清楚它是什么、在哪里、当时发生了什么，以及一个只有亲历者才写得出的细节。
+      placeholder: |
+        ## 它是什么
+
+        ## 手记
+
+        （约 300–1200 字即可，记不清的地方写“待考”。）
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: 相关条目或地点（可选）
+      placeholder: 例如：A6 班 / 学校操场 / 2025 年 12 月
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 公开与隐私确认
+      options:
+        - label: 我确认以上内容可由 A67 编写组在 A6·A7 维基上整理、编辑并公开，并同意以 CC BY-NC-SA 4.0 许可发布。
+          required: true
+        - label: 我确认文中不包含未经同意的个人隐私信息；如附照片，将另行提供并说明拍摄者与公开授权。
+          required: true

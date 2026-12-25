@@ -1,0 +1,28 @@
+{
+  "name": "a67wiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "浙鳌中学 2026 届 A6 · A7 班班级维基 — 记录重大活动与文物手记",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs",
+    "og": "node scripts/make-og.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.2.1",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-container": "^4.0.0",
+    "markdown-it-footnote": "^4.1.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "sharp": "^0.35.6"
+  }
+}

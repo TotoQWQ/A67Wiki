@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.npm-cache/
+.tmp-npm-cache/
+.preview/
+.factcheck/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# 私有邮件原始件与整理暂存区（见 mail/README.md）
+mail/inbox/
+mail/work/
+mail/private/
