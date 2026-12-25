@@ -227,7 +227,7 @@ export function layout({
   const docTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.fullName}`
   const desc = description || site.description
   const canonical = absoluteUrl(canonicalPath)
-  const ogImage = absoluteUrl('/assets/og-cover.png')
+  const ogImage = absoluteUrl('/og-cover.png')
   const dataEntries = (layout._entries || []).map((entry) => ({
     title: entry.title,
     href: entry.href,
