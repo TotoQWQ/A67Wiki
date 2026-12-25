@@ -1073,7 +1073,9 @@ export function docPage({ entry, allEntries }) {
           ? 'contribute'
           : entry.slug === 'papers'
             ? 'papers'
-            : '',
+            : entry.slug === 'gallery'
+              ? 'gallery'
+              : '',
     bodyClass: `article-body-page doc-page page-${entry.slug}`,
     content,
   })

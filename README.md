@@ -10,7 +10,7 @@
 
 > 本站是同学自发的**非官方**班级档案，不代表浙鳌中学或任何班级、老师的官方立场。开馆初期展柜暂时空着，等待亲历者投稿；所有入藏条目都会注明来源与署名，记不清的细节标注“待考 / 待校准”，欢迎当事人修订。
 
-**当前状态**：站点框架、说明页、投稿流程与部署已就绪；开馆时用于演示的示例条目已按维护者要求移除（保留在 git 历史中），`content/events/`、`content/artifacts/`、`content/classes/` 目前为空，等待同学通过邮件或 Issue 提供的真实内容如实入馆。论文特藏页（`/papers/`）已归档同学上传的《门到底几点锁？》PDF 原文。
+**当前状态**：站点框架、说明页、投稿流程与部署已就绪；开馆时用于演示的示例条目已按维护者要求移除（保留在 git 历史中），`content/events/`、`content/artifacts/`、`content/classes/` 目前为空，等待同学通过邮件或 Issue 提供的真实内容如实入馆。论文特藏页（`/papers/`）已归档同学上传的《门到底几点锁？》PDF 原文，图片特藏页（`/gallery/`）已归档一张“登”级表朋友圈截图。
 
 ---
 
@@ -19,6 +19,7 @@
 - **重大活动（卷一）**：按时间排列的活动条目，支持按高一 / 高二 / 高三筛选。
 - **文物手记（卷二）**：带 `A67-000` 馆藏编号的文物条目 + 待认领的“征集线索”。
 - **论文特藏**：`/papers/` 归档同学上传的论文原文，支持页内阅读与 PDF 下载。
+- **图片特藏**：`/gallery/` 归档同学上传的图片与梗图原图。
 - **编年史**：把活动与站史里程碑排在一条时间线上。
 - **班级档案（卷四）**：A6、A7 两个班级的档案页。
 - **最近更改 / 条目索引**：全站改动与所有条目的地图。
@@ -86,7 +87,7 @@ npm run og       # 重新生成 public/og-cover.png 与图标（改了站名或�
 
 ### 本站页面 `content/pages/*.md`
 
-`preface`（创刊词）、`about`（关于本站）、`contribute`（参与编写）、`papers`（论文特藏）四页。常用字段：`title`、`kicker`、`subtitle`、`summary`、`order`、`updated`、`status`、`infobox`。`contribute.md` 额外带 `widget: draft`，用于在正文后挂载草稿生成器与待撰条目；`papers.md` 通过站内 HTML 嵌入 `public/files/papers/` 下的 PDF。
+`preface`（创刊词）、`about`（关于本站）、`contribute`（参与编写）、`papers`（论文特藏）、`gallery`（图片特藏）五页。常用字段：`title`、`kicker`、`subtitle`、`summary`、`order`、`updated`、`status`、`infobox`。`contribute.md` 额外带 `widget: draft`，用于在正文后挂载草稿生成器与待撰条目；`papers.md` 通过站内 HTML 嵌入 `public/files/papers/` 下的 PDF，`gallery.md` 通过 `.figure-embed` 嵌图并引用 `public/images/gallery/` 下的图片。
 
 ### 通用规则
 
@@ -166,8 +167,8 @@ A67Wiki/
 │  ├─ events/               重大活动
 │  ├─ artifacts/            文物手记
 │  ├─ classes/              班级档案
-│  └─ pages/                创刊词 / 关于本站 / 参与编写 / 论文特藏
-├─ public/                  静态文件：CNAME、favicon、OG 图、图标、webmanifest、files/papers/ 论文 PDF
+│  └─ pages/                创刊词 / 关于本站 / 参与编写 / 论文特藏 / 图片特藏
+├─ public/                  静态文件：CNAME、favicon、OG 图、图标、webmanifest、files/papers/ 论文 PDF、images/gallery/ 图片
 ├─ scripts/
 │  ├─ build.mjs             构建 dist/
 │  ├─ dev.mjs               本地开发服务器 + 监听重建

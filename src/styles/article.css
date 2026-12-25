@@ -1085,3 +1085,64 @@ html[data-theme='dark'] .callout-note .callout-title {
   font-size: 0.82rem;
   line-height: 1.8;
 }
+
+/* ---------- embedded image ---------- */
+
+.prose > .figure-embed {
+  max-width: none;
+  margin: 22px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  overflow: hidden;
+}
+
+.prose .figure-embed img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.figure-embed figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.prose > .figure-embed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none;
+  margin: 0 0 24px;
+}
+
+.prose .figure-embed-actions .btn {
+  text-decoration: none;
+}
+
+.prose .figure-embed-actions .btn-primary {
+  color: var(--on-seal);
+}
+
+.prose .figure-embed-actions .btn-primary:hover {
+  color: var(--on-seal);
+  background: var(--seal-solid-hover);
+  border-color: var(--seal-solid-hover);
+}
+
+.prose .figure-embed-actions .btn-ghost {
+  color: var(--ink);
+}
+
+.prose .figure-embed-actions .btn-ghost:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}

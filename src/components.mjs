@@ -145,6 +145,7 @@ export function footer() {
           <li>${link(url('/events/'), '重大活动')}</li>
           <li>${link(url('/artifacts/'), '文物手记')}</li>
           <li>${link(url('/papers/'), '论文特藏')}</li>
+          <li>${link(url('/gallery/'), '图片特藏')}</li>
           <li>${link(url('/timeline/'), '三年编年史')}</li>
           <li>${link(url('/classes/'), '班级档案')}</li>
           <li>${link(url('/index/'), '全部条目')}</li>
