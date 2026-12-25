@@ -1012,3 +1012,76 @@ html[data-theme='dark'] .callout-note .callout-title {
   max-width: var(--wrap-article);
   margin: 44px auto 0;
 }
+
+/* ---------- embedded PDF ---------- */
+
+.prose > .pdf-embed {
+  max-width: none;
+  margin: 22px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  overflow: hidden;
+}
+
+.pdf-embed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-soft);
+}
+
+.pdf-embed-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.pdf-embed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prose .pdf-embed .btn {
+  text-decoration: none;
+}
+
+.prose .pdf-embed .btn-primary {
+  color: var(--on-seal);
+}
+
+.prose .pdf-embed .btn-primary:hover {
+  color: var(--on-seal);
+  background: var(--seal-solid-hover);
+  border-color: var(--seal-solid-hover);
+}
+
+.prose .pdf-embed .btn-ghost {
+  color: var(--ink);
+}
+
+.prose .pdf-embed .btn-ghost:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.pdf-embed-frame {
+  display: block;
+  width: 100%;
+  height: clamp(480px, 80vh, 1080px);
+  border: 0;
+  background: var(--paper-deep);
+}
+
+.pdf-embed-fallback {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}

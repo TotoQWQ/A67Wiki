@@ -1066,7 +1066,14 @@ export function docPage({ entry, allEntries }) {
     title: entry.title,
     description: entry.summary,
     canonicalPath: entry.urlPath,
-    activeNav: entry.slug === 'about' ? 'about' : entry.slug === 'contribute' ? 'contribute' : '',
+    activeNav:
+      entry.slug === 'about'
+        ? 'about'
+        : entry.slug === 'contribute'
+          ? 'contribute'
+          : entry.slug === 'papers'
+            ? 'papers'
+            : '',
     bodyClass: `article-body-page doc-page page-${entry.slug}`,
     content,
   })

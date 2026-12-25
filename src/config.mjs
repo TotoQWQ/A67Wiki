@@ -57,6 +57,7 @@ export const nav = [
   { key: 'home', label: '首页', href: '/' },
   { key: 'events', label: '重大活动', href: '/events/' },
   { key: 'artifacts', label: '文物手记', href: '/artifacts/' },
+  { key: 'papers', label: '论文', href: '/papers/' },
   { key: 'timeline', label: '编年史', href: '/timeline/' },
   { key: 'classes', label: '班级档案', href: '/classes/' },
   { key: 'about', label: '关于本站', href: '/about/' },
