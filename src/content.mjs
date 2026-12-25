@@ -17,7 +17,7 @@ export const CATEGORIES = {
     en: 'MAJOR EVENTS',
     href: '/events/',
     dir: 'events',
-    description: '三年里那些被写进日程表、后来被写进记忆里的大事。按时间顺序排列，从 2023 年秋天开始。',
+    description: '四年里那些被写进日程表、后来被写进记忆里的大事。按时间顺序排列，从 2025 年提前招开始。',
   },
   artifact: {
     key: 'artifact',
@@ -35,7 +35,7 @@ export const CATEGORIES = {
     en: 'CLASS FILES',
     href: '/classes/',
     dir: 'classes',
-    description: 'A6 与 A7，两间教室，两群把三年过成不同形状的人。',
+    description: 'A6 与 A7，两间教室，两群把四年过成不同形状的人。',
   },
   page: {
     key: 'page',

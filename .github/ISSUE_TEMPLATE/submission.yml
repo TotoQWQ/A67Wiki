@@ -54,7 +54,7 @@ body:
     id: related
     attributes:
       label: 相关条目或地点（可选）
-      placeholder: 例如：A6 班 / 学校操场 / 2025 年 12 月
+      placeholder: 例如：A6 班 / 学校操场 / 2026 年 12 月
   - type: checkboxes
     id: consent
     attributes:

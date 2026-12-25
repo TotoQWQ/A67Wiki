@@ -54,17 +54,17 @@ function ogSvg() {
     <rect x="82" y="74" width="56" height="56" rx="4" fill="none" stroke="#fdf8ee" stroke-width="2" opacity=".85"/>
     <text x="110" y="110" text-anchor="middle" font-family="${SERIF}" font-weight="900" font-size="38" fill="#fdf8ee">鳌</text>
     <text x="110" y="126" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="11" letter-spacing="2" fill="#fdf8ee">A67</text>
-    <text x="166" y="98" font-family="${SANS}" font-weight="700" font-size="22" letter-spacing="3" fill="#8d2a1e">浙鳌中学 2026 届 · A6 / A7 班</text>
+    <text x="166" y="98" font-family="${SANS}" font-weight="700" font-size="22" letter-spacing="3" fill="#8d2a1e">浙鳌中学 2029 届 · A6 / A7 班</text>
     <text x="166" y="128" font-family="${MONO}" font-weight="600" font-size="15" letter-spacing="3" fill="#726b5e">CLASS MEMORY ARCHIVE · EST. 2026.12.25</text>
 
     <!-- title -->
-    <text x="76" y="268" font-family="${SERIF}" font-weight="900" font-size="94" letter-spacing="-2" fill="#142220">把三年，存进</text>
+    <text x="76" y="268" font-family="${SERIF}" font-weight="900" font-size="94" letter-spacing="-2" fill="#142220">把四年，存进</text>
     <text x="76" y="378" font-family="${SERIF}" font-weight="900" font-size="94" letter-spacing="-2" fill="#142220">一座<tspan fill="#b33a2b">小博物馆</tspan>。</text>
     <rect x="78" y="400" width="560" height="8" rx="4" fill="#b33a2b" opacity=".22"/>
 
     <!-- subtitle -->
     <text x="78" y="462" font-family="${SANS}" font-size="25" fill="#46534f">记录一起经历过的重大活动，也为一件件旧物写下文物手记。</text>
-    <text x="78" y="502" font-family="${SANS}" font-size="22" fill="#726b5e">2023.09 入学　—　2026.06 毕业　—　2026.12.25 开馆</text>
+    <text x="78" y="502" font-family="${SANS}" font-size="22" fill="#726b5e">2026.09 入学　—　2029.06 毕业　—　2026.12.25 开馆</text>
 
     <!-- footer -->
     <path d="M78 540H680" stroke="#b6a88e" stroke-width="1"/>

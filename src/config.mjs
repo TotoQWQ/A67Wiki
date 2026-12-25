@@ -1,10 +1,10 @@
 export const site = {
   name: 'A6·A7 维基',
-  fullName: '浙鳌中学 2026 届 A6 · A7 班班级维基',
+  fullName: '浙鳌中学 2029 届 A6 · A7 班班级维基',
   shortName: 'A67 Wiki',
-  tagline: '把三年，存进一座小博物馆。',
+  tagline: '把四年，存进一座小博物馆。',
   description:
-    '浙鳌中学 2026 届 A6、A7 班的共同记忆档案馆：记录一起经历过的重大活动，也为一件件旧物写下文物手记。',
+    '浙鳌中学 2029 届 A6、A7 班（2026 年入学，提前招 2025—2029）的共同记忆档案馆：记录一起经历过的重大活动，也为一件件旧物写下文物手记。',
   url: 'https://a67.totoqwq.eu.org',
   domain: 'a67.totoqwq.eu.org',
   repo: 'TotoQWQ/A67Wiki',
@@ -19,7 +19,7 @@ export const site = {
   locale: 'zh-CN',
   author: 'A6·A7 维基编写组',
   school: '平阳县浙鳌高级中学',
-  cohort: '2026 届',
+  cohort: '2029 届',
   classes: ['A6', 'A7'],
 }
 
@@ -65,36 +65,44 @@ export const nav = [
   { key: 'contribute', label: '参与编写', href: '/contribute/', cta: true },
 ]
 
-export const TERM_ORDER = ['高一上', '高一下', '高二上', '高二下', '高三上', '高三下']
+export const TERM_ORDER = ['提前招', '高一上', '高一下', '高二上', '高二下', '高三上', '高三下']
 
 export const TERMS = {
-  高一上: { grade: '高一', span: '2023.09 — 2024.01' },
-  高一下: { grade: '高一', span: '2024.02 — 2024.07' },
-  高二上: { grade: '高二', span: '2024.09 — 2025.01' },
-  高二下: { grade: '高二', span: '2025.02 — 2025.07' },
-  高三上: { grade: '高三', span: '2025.09 — 2026.01' },
-  高三下: { grade: '高三', span: '2026.02 — 2026.06' },
+  提前招: { grade: '提前招', span: '2025 — 2026' },
+  高一上: { grade: '高一', span: '2026.09 — 2027.01' },
+  高一下: { grade: '高一', span: '2027.02 — 2027.07' },
+  高二上: { grade: '高二', span: '2027.09 — 2028.01' },
+  高二下: { grade: '高二', span: '2028.02 — 2028.07' },
+  高三上: { grade: '高三', span: '2028.09 — 2029.01' },
+  高三下: { grade: '高三', span: '2029.02 — 2029.06' },
 }
 
 export const GRADES = [
   {
+    key: '提前招',
+    index: '00',
+    years: '2025 — 2026',
+    title: '提前招 · 提前相遇',
+    blurb: '因为是提前招班级，我们在正式开学之前就认识了彼此。故事从 2025 年开始，比九月更早。',
+  },
+  {
     key: '高一',
     index: '01',
-    years: '2023 — 2024',
+    years: '2026 — 2027',
     title: '高一 · 推门而入',
     blurb: '新校服、新同桌、第一次觉得食堂很远，也第一次发现晚自习的窗外很好看。',
   },
   {
     key: '高二',
     index: '02',
-    years: '2024 — 2025',
+    years: '2027 — 2028',
     title: '高二 · 看上去很长的一年',
-    blurb: '选科、学考、熟悉了的走廊。后来才知道，这是三年里最从容的一段。',
+    blurb: '选科、学考、熟悉了的走廊。后来才知道，这是四年里最从容的一段。',
   },
   {
     key: '高三',
     index: '03',
-    years: '2025 — 2026',
+    years: '2028 — 2029',
     title: '高三 · 倒计时开始',
     blurb: '成人礼、首考、百日、六月。日子被折成一格一格，又被我们一格一格走完。',
   },
@@ -107,7 +115,7 @@ export const siteMilestones = [
     date: '2026-12-25',
     dateLabel: '2026.12.25',
     title: 'A6·A7 维基开馆',
-    summary: '毕业半年后，这座小博物馆开馆。展柜先空着——等 A6、A7 的同学带着真实的记忆与旧物，把第一件展品放进来。',
+    summary: '2026 年 12 月，高一上学期末，这座小博物馆开馆。展柜先空着——等 A6、A7 的同学带着真实的记忆与旧物，把第一件展品放进来。',
     tag: '站史',
     kind: 'milestone',
     href: '/preface/',
@@ -115,6 +123,13 @@ export const siteMilestones = [
 ]
 
 export const wanted = [
+  {
+    id: 'early-admission',
+    type: 'event',
+    title: '提前招与第一次见面',
+    term: '提前招',
+    prompt: '2025 年提前招，你是什么时候知道消息的？第一次走进这所学校、第一次见到未来的同班同学，是什么感觉？',
+  },
   {
     id: 'opening-military',
     type: 'event',

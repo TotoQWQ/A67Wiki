@@ -9,6 +9,7 @@ import {
   historyUrl,
   searchSuggestionChips,
   wanted,
+  TERM_ORDER,
 } from './config.mjs'
 import { escapeHtml as esc } from './utils.mjs'
 import { renderInline } from './markdown.mjs'
@@ -73,7 +74,7 @@ export function typeLabel(type) {
 export function topbar() {
   return `<div class="topbar">
   <div class="wrap topbar-inner">
-    <span class="topbar-note"><span class="topbar-dot" aria-hidden="true"></span>浙鳌中学 2026 届 · A6 / A7 班 · 非官方班级记忆档案</span>
+    <span class="topbar-note"><span class="topbar-dot" aria-hidden="true"></span>浙鳌中学 2029 届 · A6 / A7 班 · 非官方班级记忆档案</span>
     <span class="topbar-links">
       <a href="${url('/changes/')}">最近更改</a>
       <a href="${url('/index/')}">全部条目</a>
@@ -98,7 +99,7 @@ export function masthead(activeNav = '') {
       ${brandSeal()}
       <span class="brand-text">
         <span class="brand-title">${esc(site.name)}</span>
-        <span class="brand-sub">浙鳌中学 2026 届 · A6 / A7 班级记忆档案</span>
+        <span class="brand-sub">浙鳌中学 2029 届 · A6 / A7 班级记忆档案</span>
       </span>
     </a>
     <button class="search-trigger" type="button" data-search-open aria-label="搜索全站条目">
@@ -134,7 +135,7 @@ export function footer() {
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="footer-brand-row" href="${url('/')}">${brandSeal('brand-seal-footer')}<span><strong>${esc(site.name)}</strong><small>浙鳌中学 2026 届 · 班级记忆档案</small></span></a>
+        <a class="footer-brand-row" href="${url('/')}">${brandSeal('brand-seal-footer')}<span><strong>${esc(site.name)}</strong><small>浙鳌中学 2029 届 · 班级记忆档案</small></span></a>
         <p>${esc(site.tagline)}这里收藏 A6、A7 两班一起经历过的大事，也为那些舍不得扔的旧物建档立传。</p>
         <p class="footer-mail">投稿邮箱：<a href="${site.mailto}">${esc(site.email)}</a></p>
         <p class="footer-note">本站为同学自发编写的非官方档案，不代表浙鳌中学或任何班级的官方立场。</p>
@@ -146,7 +147,7 @@ export function footer() {
           <li>${link(url('/artifacts/'), '文物手记')}</li>
           <li>${link(url('/papers/'), '论文特藏')}</li>
           <li>${link(url('/gallery/'), '图片特藏')}</li>
-          <li>${link(url('/timeline/'), '三年编年史')}</li>
+          <li>${link(url('/timeline/'), '四年编年史')}</li>
           <li>${link(url('/classes/'), '班级档案')}</li>
           <li>${link(url('/index/'), '全部条目')}</li>
         </ul>
@@ -424,21 +425,21 @@ export function classCard(entry) {
   const tone = entry.slug === 'a6' ? 'seal' : 'pine'
   return `<a class="class-card class-card-${tone}" href="${entry.href}">
     <div class="class-monogram">
-      <span class="class-monogram-top">2026 届</span>
+      <span class="class-monogram-top">${esc(entry.cohort || site.cohort)}</span>
       <span class="class-monogram-code">${esc(code)}</span>
       <span class="class-monogram-bottom">浙鳌 · 班级档案</span>
     </div>
     <div class="class-body">
       <div class="class-card-top">
         ${statusBadge(entry.status, entry.statusTone)}
-        <span class="class-card-label">${esc(entry.cohort || '2026 届')}</span>
+        <span class="class-card-label">${esc(entry.cohort || site.cohort)}</span>
       </div>
       <h3 class="class-card-title">${esc(entry.title)}</h3>
       <p class="class-card-summary">${esc(entry.summary)}</p>
       <dl class="class-card-facts">
         <div><dt>班主任</dt><dd>${esc(entry.headTeacher || '待考')}</dd></div>
         <div><dt>班训</dt><dd>${esc(entry.motto || '待考')}</dd></div>
-        <div><dt>入学</dt><dd>${esc(entry.enrolled || '2023 年 9 月')}</dd></div>
+        <div><dt>入学</dt><dd>${esc(entry.enrolled || '2026 年 9 月')}</dd></div>
       </dl>
       <span class="text-link">查看班级档案 ${icon('arrowRight', '', 16)}</span>
     </div>
@@ -686,9 +687,7 @@ export function articleFooter(entry, allEntries = []) {
 }
 
 export function draftBuilder() {
-  const termOptions = ['高一上', '高一下', '高二上', '高二下', '高三上', '高三下']
-    .map((term) => `<option value="${term}">${term}</option>`)
-    .join('')
+  const termOptions = TERM_ORDER.map((term) => `<option value="${term}">${term}</option>`).join('')
   return `<section class="draft-widget" id="draft" aria-labelledby="draft-title">
     <div class="draft-head">
       <p class="kicker">在线草稿</p>
@@ -716,7 +715,7 @@ export function draftBuilder() {
           </div>
           <div class="field">
             <label for="draft-era">年代</label>
-            <input id="draft-era" name="era" type="text" placeholder="例如：2024 年 · 高二">
+            <input id="draft-era" name="era" type="text" placeholder="例如：2027 年 · 高一">
           </div>
           <div class="field">
             <label for="draft-found">发现 / 出土位置</label>
@@ -741,7 +740,7 @@ export function draftBuilder() {
         <div class="draft-fields-event" data-draft-fields="event" hidden>
           <div class="field">
             <label for="draft-date">时间</label>
-            <input id="draft-date" name="dateLabel" type="text" placeholder="例如：2026.03（可只写到月份）">
+            <input id="draft-date" name="dateLabel" type="text" placeholder="例如：2026.10（可只写到月份）">
           </div>
           <div class="field">
             <label for="draft-term">学期</label>
@@ -757,7 +756,7 @@ export function draftBuilder() {
           </div>
           <div class="field field-full">
             <label for="draft-participants">参与人员</label>
-            <input id="draft-participants" name="participants" type="text" placeholder="例如：2026 届高三全体师生">
+            <input id="draft-participants" name="participants" type="text" placeholder="例如：2029 届高三全体师生">
           </div>
         </div>
         <div class="field field-full">

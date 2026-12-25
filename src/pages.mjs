@@ -156,7 +156,7 @@ function heroVisual() {
         <div class="archive-card-head"><span>A67 · 入藏登记卡</span><span>NO. 000</span></div>
         <p class="archive-card-title">空展柜</p>
         <dl class="archive-card-rows">
-          <div><dt>年代</dt><dd>2023—2026</dd></div>
+          <div><dt>年代</dt><dd>2025—2029</dd></div>
           <div><dt>出土地</dt><dd>浙鳌中学</dd></div>
           <div><dt>状态</dt><dd>持续征集中</dd></div>
         </dl>
@@ -193,15 +193,16 @@ export function homePage({ entries, pages }) {
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span>创刊号 · 2026.12.25 开馆</p>
-        <h1>把三年，存进<br><span class="hero-em">一座小博物馆</span>。</h1>
-        <p class="hero-lead">这里是浙鳌中学 2026 届 A6、A7 班的共同记忆档案馆。我们记下一起经历过的大事，也为一截粉笔头、一张纸条、一件洗不干净的班服编号建档。</p>
+        <h1>把四年，存进<br><span class="hero-em">一座小博物馆</span>。</h1>
+        <p class="hero-lead">这里是浙鳌中学 2029 届 A6、A7 班的共同记忆档案馆。2026 年入学，2029 年毕业；因为是提前招班级，我们的故事其实从 2025 年就开始了。我们记下一起经历过的大事，也为一截粉笔头、一张纸条、一件洗不干净的班服编号建档。</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="${url('/preface/')}">阅读创刊词 ${icon('arrowRight', '', 18)}</a>
           <a class="btn btn-ghost btn-lg" href="#collections">进馆看看 ${icon('arrowRight', 'icon-down', 18)}</a>
         </div>
         <dl class="hero-meta">
-          <div><dt>入学</dt><dd>2023.09</dd></div>
-          <div><dt>毕业</dt><dd>2026.06</dd></div>
+          <div><dt>提前招</dt><dd>2025</dd></div>
+          <div><dt>入学</dt><dd>2026.09</dd></div>
+          <div><dt>毕业</dt><dd>2029.06</dd></div>
           <div><dt>开馆</dt><dd>2026.12.25</dd></div>
         </dl>
       </div>
@@ -214,7 +215,7 @@ export function homePage({ entries, pages }) {
       <div class="stat"><span class="stat-num">${String(stats.events).padStart(2, '0')}</span><span class="stat-body"><strong>场重大活动</strong><small>${stats.events ? '从开学到高考，按时间归档' : '空着，等第一篇入馆'}</small></span></div>
       <div class="stat"><span class="stat-num">${String(stats.artifacts).padStart(2, '0')}</span><span class="stat-body"><strong>篇文物手记</strong><small>${stats.artifacts ? '已编号的旧物与记忆线索' : '展柜还空着，等第 001 号'}</small></span></div>
       <div class="stat"><span class="stat-num">${String(wanted.length).padStart(2, '0')}</span><span class="stat-body"><strong>条待撰条目</strong><small>等着亲历者认领与落笔</small></span></div>
-      <div class="stat"><span class="stat-num">03<small>年</small></span><span class="stat-body"><strong>2023 — 2026</strong><small>两间教室，同一段青春</small></span></div>
+      <div class="stat"><span class="stat-num">04<small>年</small></span><span class="stat-body"><strong>2025 — 2029</strong><small>两间教室，同一段青春</small></span></div>
     </div>
   </section>
 
@@ -224,7 +225,7 @@ export function homePage({ entries, pages }) {
         no: '01',
         kicker: `${CATEGORIES.event.volume} · ${CATEGORIES.event.en}`,
         title: '重大活动',
-        desc: '三年里那些被写进日程表、后来被写进记忆里的大事。从 2023 年秋天开始，按时间顺序排列。',
+        desc: '四年里那些被写进日程表、后来被写进记忆里的大事。从 2025 年提前招开始，按时间顺序排列。',
         actionHref: url('/events/'),
         actionLabel: events.length ? `全部 ${events.length} 篇` : '活动目录',
       })}
@@ -235,7 +236,7 @@ export function homePage({ entries, pages }) {
               mark: 'E-01',
               kicker: '卷一 · 空展柜',
               title: '活动条目还空着，等第一场记忆入馆。',
-              text: '从 2023 年秋天的开学日，到 2026 年 6 月的高考，三年里总有一件事值得被写下来。不用写得像作文，一个准确的时间、一个别人写不出来的细节，就很好。',
+              text: '从 2025 年的提前招、2026 年秋天的开学日，到 2029 年 6 月的高考，四年里总有一件事值得被写下来。不用写得像作文，一个准确的时间、一个别人写不出来的细节，就很好。',
               actions: [
                 { label: '写第一篇活动', href: url('/contribute/?type=event#draft'), style: 'primary' },
                 { label: '挑一个待撰题目', href: url('/events/'), style: 'text' },
@@ -280,8 +281,8 @@ export function homePage({ entries, pages }) {
             <span class="section-no" aria-hidden="true">03</span>
             <p class="kicker">卷三 · CHRONICLE</p>
           </div>
-          <h2 class="section-title">三年，一条线</h2>
-          <p>从 2023 年 9 月走进校门，到 2026 年 6 月交卷离开。把散落的条目按时间排好，才看清我们走了多远。</p>
+          <h2 class="section-title">四年，一条线</h2>
+          <p>从 2025 年提前招算起，到 2029 年 6 月交卷离开。把散落的条目按时间排好，才看清我们走了多远。</p>
           <a class="btn btn-ghost" href="${url('/timeline/')}">查看完整编年史 ${icon('arrowRight', '', 17)}</a>
         </div>
         <div class="timeline-rail${railEvents.length ? '' : ' is-empty'}">
@@ -315,7 +316,7 @@ export function homePage({ entries, pages }) {
         no: '04',
         kicker: `${CATEGORIES.class.volume} · ${CATEGORIES.class.en}`,
         title: '班级档案',
-        desc: 'A6 与 A7，两间教室，两群把三年过成不同形状的人。档案才刚开了个头，等你来补第一块砖。',
+        desc: 'A6 与 A7，两间教室，两群把四年过成不同形状的人。档案才刚开了个头，等你来补第一块砖。',
         actionHref: url('/classes/'),
         actionLabel: '班级档案',
       })}
@@ -428,7 +429,7 @@ export function eventsPage({ entries }) {
         <span class="page-hero-no" aria-hidden="true">01</span>
         <dl class="page-hero-meta">
           <div><dt>条目</dt><dd>${allEvents.length} 篇</dd></div>
-          <div><dt>跨度</dt><dd>2023.09 — 2026.06</dd></div>
+          <div><dt>跨度</dt><dd>2025 — 2029</dd></div>
           <div><dt>状态</dt><dd>真实投稿 · 持续修订</dd></div>
         </dl>
       </div>
@@ -441,6 +442,7 @@ export function eventsPage({ entries }) {
           ? `${filterBar(
               [
                 { label: '全部', value: 'all' },
+                { label: '提前招', value: '提前招' },
                 { label: '高一', value: '高一' },
                 { label: '高二', value: '高二' },
                 { label: '高三', value: '高三' },
@@ -597,7 +599,7 @@ export function classesPage({ entries }) {
         <span class="page-hero-no" aria-hidden="true">04</span>
         <dl class="page-hero-meta">
           <div><dt>班级</dt><dd>A6 · A7</dd></div>
-          <div><dt>届别</dt><dd>2026 届</dd></div>
+          <div><dt>届别</dt><dd>${esc(site.cohort)}</dd></div>
           <div><dt>状态</dt><dd>持续编写</dd></div>
         </dl>
       </div>
@@ -690,14 +692,14 @@ export function timelinePage({ entries }) {
     <div class="wrap page-hero-inner">
       <div class="page-hero-copy">
         <p class="kicker">卷三 · CHRONICLE</p>
-        <h1 class="page-title">三年编年史</h1>
-        <p class="page-desc">把散落在各个条目里的日子按时间排好：从 2023 年秋天推门而入，到 2026 年盛夏交卷离开。每一段都还有空白，等你把亲历的那一天填进去。</p>
+        <h1 class="page-title">四年编年史</h1>
+        <p class="page-desc">把散落在各个条目里的日子按时间排好：从 2025 年提前招算起，到 2029 年盛夏交卷离开。每一段都还有空白，等你把亲历的那一天填进去。</p>
       </div>
       <div class="page-hero-side">
         <span class="page-hero-no" aria-hidden="true">线</span>
         <dl class="page-hero-meta">
           <div><dt>活动</dt><dd>${events.length} 篇</dd></div>
-          <div><dt>学年</dt><dd>高一 — 高三</dd></div>
+          <div><dt>学年</dt><dd>提前招 — 高三</dd></div>
           <div><dt>更新</dt><dd>持续补写</dd></div>
         </dl>
       </div>
@@ -708,10 +710,11 @@ export function timelinePage({ entries }) {
       ${filterBar(
         [
           { label: '全部', value: 'all' },
+          { label: '提前招', value: '提前招' },
           { label: '高一', value: '高一' },
           { label: '高二', value: '高二' },
           { label: '高三', value: '高三' },
-          { label: '此后', value: 'site' },
+          { label: '站史', value: 'site' },
         ],
         {},
       )}
@@ -741,8 +744,8 @@ export function timelinePage({ entries }) {
           <span class="grade-index" aria-hidden="true">∞</span>
           <div class="grade-head-text">
             <p class="kicker">2026 — 以后</p>
-            <h2 class="grade-title">此后 · 各自远行</h2>
-            <p class="grade-blurb">高考之后，时间不再按学期划分。但这本档案还可以继续写下去。</p>
+            <h2 class="grade-title">站史 · 小博物馆纪事</h2>
+            <p class="grade-blurb">小博物馆从 2026 年 12 月 25 日开馆。它会和我们的四年一起，继续写下去。</p>
           </div>
         </header>
         <div class="timeline-list">
@@ -753,8 +756,8 @@ export function timelinePage({ entries }) {
   </section>`
 
   return layout({
-    title: '三年编年史',
-    description: '浙鳌中学 2026 届 A6、A7 班高中三年时间线：从 2023 年秋季开学，到 2026 年夏季高考。',
+    title: '四年编年史',
+    description: '浙鳌中学 2029 届 A6、A7 班四年时间线：从 2025 年提前招，到 2026 年入学、2029 年夏季高考。',
     canonicalPath: '/timeline/',
     activeNav: 'timeline',
     bodyClass: 'timeline-page',
@@ -827,7 +830,7 @@ export function indexPage({ entries, pages }) {
   const classes = entries.filter((entry) => entry.type === 'class')
   const docPages = pages.slice()
   const special = [
-    { title: '三年编年史', href: url('/timeline/'), meta: '按时间线阅读' },
+    { title: '四年编年史', href: url('/timeline/'), meta: '按时间线阅读' },
     { title: '最近更改', href: url('/changes/'), meta: '更新日志' },
     { title: '条目索引', href: url('/index/'), meta: '你正在这里' },
   ]
@@ -876,7 +879,7 @@ export function indexPage({ entries, pages }) {
           <ol class="index-list">
             ${
               classes.length
-                ? classes.map((entry) => `<li><a href="${entry.href}"><span class="index-meta">${esc(entry.className || '班级')} · ${esc(entry.cohort || '2026 届')}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')
+                ? classes.map((entry) => `<li><a href="${entry.href}"><span class="index-meta">${esc(entry.className || '班级')} · ${esc(entry.cohort || site.cohort)}</span><span class="index-title">${esc(entry.title)}</span></a></li>`).join('')
                 : `<li class="index-empty">班级档案待建立。<a href="${url('/contribute/#draft')}">写一条班级记忆 ${icon('arrowRight', '', 14)}</a></li>`
             }
           </ol>

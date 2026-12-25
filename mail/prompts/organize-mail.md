@@ -67,10 +67,10 @@
 ```yaml
 ---
 title: "开学日：第一次走进自己的教室"
-subtitle: "2023 年 9 月 · 高一上 · 同学投稿"
+subtitle: "2026 年 9 月 · 高一上 · 同学投稿"
 summary: "用一句话说清这场活动里最值得记的画面。"
-date: "2023-09"            # 没有把握时留空
-dateLabel: "2023.09"       # 没有把握时写“待考”
+date: "2026-09"            # 没有把握时留空
+dateLabel: "2026.09"       # 没有把握时写“待考”
 term: "高一上"
 venue: "待考"
 organizer: "待考"
@@ -115,9 +115,9 @@ related: []
 ---
 title: "A6 班"
 className: "A6"
-cohort: "2026 届"
-enrolled: "2023 年 9 月"
-graduated: "2026 年 6 月"
+cohort: "2029 届"
+enrolled: "2026 年 9 月"
+graduated: "2029 年 6 月"
 headTeacher: "待考"
 motto: "待考"
 classSong: "待考"
