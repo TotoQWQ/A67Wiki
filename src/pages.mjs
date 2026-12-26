@@ -1000,6 +1000,13 @@ const PAGE_FOOT_CTAS = {
     primary: { label: '参与编写', href: '/contribute/' },
     secondary: { label: '修订此页', href: null, external: true },
   },
+  choir: {
+    kicker: '相册还没有配齐图说',
+    title: '认出照片里的班级、曲目或同学？来补一句。',
+    text: '图说只写了画面与屏幕上的文字；如果你知道是哪一班、唱的哪首歌、台上是谁，欢迎补充或纠错。',
+    primary: { label: '参与编写', href: '/contribute/' },
+    secondary: { label: '修订此页', href: null, external: true },
+  },
 }
 
 const DOC_NAV_BY_SLUG = {
@@ -1008,6 +1015,7 @@ const DOC_NAV_BY_SLUG = {
   papers: 'papers',
   gallery: 'gallery',
   teachers: 'teachers',
+  choir: 'gallery',
 }
 
 export function docPage({ entry, allEntries }) {
