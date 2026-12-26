@@ -5,11 +5,16 @@ kicker: "关于本站"
 summary: "A6·A7 维基是什么、写什么、怎样编辑，以及我们对真实、隐私和版权的几条约定。"
 updated: "2026-12-26"
 author: "A67 编写组"
-changeNote: "馆藏范围补充教师与教练"
+changeNote: "关于页加入浙鳌高级中学字标"
 order: 2
 showToc: true
 aliases: ["关于", "馆规", "编辑规范", "隐私", "版权"]
 ---
+
+<figure class="school-mark">
+  <img src="/images/school/zheao-wordmark.webp" alt="浙鳌高级中学 ZHEAO HIGH SCHOOL 字标" width="2000" height="439" decoding="async">
+  <figcaption>浙鳌高级中学字标 · 图片由同学提供；校名与校徽权利归原权利人所有</figcaption>
+</figure>
 
 ## 这是什么
 

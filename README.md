@@ -173,7 +173,7 @@ A67Wiki/
 │  ├─ artifacts/            文物手记
 │  ├─ classes/              班级档案
 │  └─ pages/                创刊词 / 关于本站 / 参与编写 / 论文特藏 / 图片特藏 / 教师与教练
-├─ public/                  静态文件：CNAME、favicon、OG 图、图标、webmanifest、files/papers/ 论文 PDF、images/gallery/ 图片
+├─ public/                  静态文件：CNAME、favicon、OG 图、图标、webmanifest、files/papers/ 论文 PDF、images/gallery/ 图片、images/school/ 学校字标
 ├─ scripts/
 │  ├─ build.mjs             构建 dist/
 │  ├─ dev.mjs               本地开发服务器 + 监听重建
