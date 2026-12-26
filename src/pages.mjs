@@ -993,6 +993,21 @@ const PAGE_FOOT_CTAS = {
     primary: { label: '查看待撰条目', href: '#wanted' },
     secondary: { label: '打开 GitHub 投稿 Issue', href: null, external: true },
   },
+  teachers: {
+    kicker: '名单还不完整',
+    title: '还记得哪位老师？来补一行。',
+    text: '班主任、任课老师、竞赛教练都可以补充；只写确定的信息，记不清的写“待考”，不用猜。',
+    primary: { label: '参与编写', href: '/contribute/' },
+    secondary: { label: '修订此页', href: null, external: true },
+  },
+}
+
+const DOC_NAV_BY_SLUG = {
+  about: 'about',
+  contribute: 'contribute',
+  papers: 'papers',
+  gallery: 'gallery',
+  teachers: 'teachers',
 }
 
 export function docPage({ entry, allEntries }) {
@@ -1069,16 +1084,7 @@ export function docPage({ entry, allEntries }) {
     title: entry.title,
     description: entry.summary,
     canonicalPath: entry.urlPath,
-    activeNav:
-      entry.slug === 'about'
-        ? 'about'
-        : entry.slug === 'contribute'
-          ? 'contribute'
-          : entry.slug === 'papers'
-            ? 'papers'
-            : entry.slug === 'gallery'
-              ? 'gallery'
-              : '',
+    activeNav: DOC_NAV_BY_SLUG[entry.slug] || '',
     bodyClass: `article-body-page doc-page page-${entry.slug}`,
     content,
   })

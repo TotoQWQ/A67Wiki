@@ -61,6 +61,7 @@ export const nav = [
   { key: 'gallery', label: '图片', href: '/gallery/' },
   { key: 'timeline', label: '编年史', href: '/timeline/' },
   { key: 'classes', label: '班级档案', href: '/classes/' },
+  { key: 'teachers', label: '教师', href: '/teachers/' },
   { key: 'about', label: '关于本站', href: '/about/' },
   { key: 'contribute', label: '参与编写', href: '/contribute/', cta: true },
 ]

@@ -22,6 +22,7 @@
 - **图片特藏**：`/gallery/` 归档同学上传的图片与梗图原图。
 - **编年史**：把活动与站史里程碑排在一条时间线上。
 - **班级档案（卷四）**：A6、A7 两个班级的档案页。
+- **教师与教练**：`/teachers/` 记录两班的班主任、任课老师与竞赛教练（目前已记物理竞赛教练季栓、冯研）。
 - **最近更改 / 条目索引**：全站改动与所有条目的地图。
 - **全站搜索**：`Ctrl/Cmd + K` 或 `/` 呼出，支持多关键词、高亮与键盘导航。
 - **在线草稿生成器**：在浏览器里填写表单，生成符合本站格式的 Markdown，可复制、下载、`mailto:` 发邮件或打开 GitHub Issue；所有内容只在本机处理，不上传。
@@ -91,7 +92,7 @@ npm run og       # 重新生成 public/og-cover.png 与图标（改了站名或�
 
 ### 本站页面 `content/pages/*.md`
 
-`preface`（创刊词）、`about`（关于本站）、`contribute`（参与编写）、`papers`（论文特藏）、`gallery`（图片特藏）五页。常用字段：`title`、`kicker`、`subtitle`、`summary`、`order`、`updated`、`status`、`infobox`。`contribute.md` 额外带 `widget: draft`，用于在正文后挂载草稿生成器与待撰条目；`papers.md` 通过站内 HTML 嵌入 `public/files/papers/` 下的 PDF，`gallery.md` 通过 `.figure-embed` 嵌图并引用 `public/images/gallery/` 下的图片。
+`preface`（创刊词）、`about`（关于本站）、`contribute`（参与编写）、`papers`（论文特藏）、`gallery`（图片特藏）、`teachers`（教师与教练）六页。常用字段：`title`、`kicker`、`subtitle`、`summary`、`order`、`updated`、`status`、`infobox`。`contribute.md` 额外带 `widget: draft`，用于在正文后挂载草稿生成器与待撰条目；`papers.md` 通过站内 HTML 嵌入 `public/files/papers/` 下的 PDF，`gallery.md` 通过 `.figure-embed` 嵌图并引用 `public/images/gallery/` 下的图片。
 
 ### 通用规则
 
@@ -171,7 +172,7 @@ A67Wiki/
 │  ├─ events/               重大活动
 │  ├─ artifacts/            文物手记
 │  ├─ classes/              班级档案
-│  └─ pages/                创刊词 / 关于本站 / 参与编写 / 论文特藏 / 图片特藏
+│  └─ pages/                创刊词 / 关于本站 / 参与编写 / 论文特藏 / 图片特藏 / 教师与教练
 ├─ public/                  静态文件：CNAME、favicon、OG 图、图标、webmanifest、files/papers/ 论文 PDF、images/gallery/ 图片
 ├─ scripts/
 │  ├─ build.mjs             构建 dist/
