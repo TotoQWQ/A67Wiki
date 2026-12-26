@@ -7,7 +7,7 @@ updated: "2026-12-26"
 date: "2026-12-26"
 dateLabel: "2026.12.26"
 author: "A67 编写组"
-changeNote: "补充冯研的 LinkedIn 主页链接"
+changeNote: "补充冯研的 LinkedIn 资料：清华经管会计学博士"
 order: 6
 showToc: true
 tags: ["教师", "教练", "物理竞赛", "教师档案"]
@@ -28,7 +28,21 @@ infobox:
 | 物理竞赛教练 | 季栓 |
 | 物理竞赛教练 | 冯研 |
 
-冯研的 [LinkedIn 主页](https://www.linkedin.com/in/%E7%A0%94-%E5%86%AF-396780103/) 由同学提供，本站未核实其全部内容；如本人希望修改或撤下链接，请联系我们。
+### 冯研
+
+根据同学提供的 [LinkedIn 主页](https://www.linkedin.com/in/%E7%A0%94-%E5%86%AF-396780103/)：
+
+- **姓名**：冯研（FENG YAN）
+- **现身份**：清华大学经济管理学院（Tsinghua University School of Economics and Management）学生
+- **所在地**：中国 北京市 海淀区
+- **工作经历**：
+  - 清华 · 博士研究生（2013 年 8 月至今）
+  - 中国电信翼支付 · 助理研究员（2015 年 7 月—2015 年 12 月，中国 北京市）
+- **教育经历**：
+  - 清华大学经济管理学院 · 会计学博士（Accounting，2013—2018）
+  - 清华大学经济管理学院（2013—2017）
+
+以上资料来自同学提供的 LinkedIn 公开主页，本站未另行核实；如本人希望修改或撤下，请联系我们。
 
 ## 待补充
 
