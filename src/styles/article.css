@@ -1146,3 +1146,20 @@ html[data-theme='dark'] .callout-note .callout-title {
   background: var(--ink);
   border-color: var(--ink);
 }
+
+/* ---------- 论文页：西文用 Times New Roman，变量斜体 ---------- */
+
+.page-papers .prose {
+  font-family: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', var(--font-sans);
+}
+
+.page-papers .prose ol > li::marker {
+  font-family: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', var(--font-mono);
+}
+
+.page-papers .prose sub,
+.page-papers .prose sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
