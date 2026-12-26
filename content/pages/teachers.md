@@ -7,7 +7,7 @@ updated: "2026-12-26"
 date: "2026-12-26"
 dateLabel: "2026.12.26"
 author: "A67 编写组"
-changeNote: "新增教师与教练页：物理竞赛教练季栓、冯研"
+changeNote: "补充冯研的 LinkedIn 主页链接"
 order: 6
 showToc: true
 tags: ["教师", "教练", "物理竞赛", "教师档案"]
@@ -27,6 +27,8 @@ infobox:
 | --- | --- |
 | 物理竞赛教练 | 季栓 |
 | 物理竞赛教练 | 冯研 |
+
+冯研的 [LinkedIn 主页](https://www.linkedin.com/in/%E7%A0%94-%E5%86%AF-396780103/) 由同学提供，本站未核实其全部内容；如本人希望修改或撤下链接，请联系我们。
 
 ## 待补充
 
